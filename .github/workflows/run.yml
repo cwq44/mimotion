@@ -21,7 +21,7 @@ jobs:
       - name: 随机延迟 0~60 分钟
         if: ${{ github.event.inputs.random_delay != 'false' }}
         run: |
-          D=$((RANDOM % 3600))
+          D=$((RANDOM % 200))
           echo "⏰ 随机延迟 ${D} 秒（$((D/60)) 分钟）后开始刷步数..."
           sleep "$D"
           echo "✅ 延迟结束，开始执行！"
