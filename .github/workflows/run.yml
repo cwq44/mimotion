@@ -2,26 +2,20 @@ name: 刷步数
 
 on:
   workflow_dispatch:
-    inputs:
-      random_delay:
-        description: '是否随机延迟（true=随机0~60分钟，false=立即执行）'
-        default: 'true'
-        required: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     steps:
       - name: Checkout codes
         uses: actions/checkout@v5
         with:
           token: ${{ secrets.PAT }}
 
-      - name: 随机延迟 0~60 分钟
-        if: ${{ github.event.inputs.random_delay != 'false' }}
+      - name: 随机延迟 0~25 分钟
         run: |
-          D=$((RANDOM % 200))
+          D=$((RANDOM % 1500))
           echo "⏰ 随机延迟 ${D} 秒（$((D/60)) 分钟）后开始刷步数..."
           sleep "$D"
           echo "✅ 延迟结束，开始执行！"
