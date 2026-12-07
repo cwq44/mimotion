@@ -1,19 +1,31 @@
 name: 刷步数
 
 on:
-  schedule:
-    - cron: '8 1,3,5,8,11,12 * * *'
   workflow_dispatch:
+    inputs:
+      random_delay:
+        description: '是否随机延迟（true=随机0~60分钟，false=立即执行）'
+        default: 'true'
+        required: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - name: Checkout codes
         uses: actions/checkout@v5
         with:
-          token: ${{ secrets.PAT }} #此处PAT需要申请，教程详见：README
+          token: ${{ secrets.PAT }}
+
+      - name: 随机延迟 0~60 分钟
+        if: ${{ github.event.inputs.random_delay != 'false' }}
+        run: |
+          D=$((RANDOM % 3600))
+          echo "⏰ 随机延迟 ${D} 秒（$((D/60)) 分钟）后开始刷步数..."
+          sleep "$D"
+          echo "✅ 延迟结束，开始执行！"
+
       - name: Update system and install zsh
         run: |
           sudo -E apt-get -qq update
@@ -24,10 +36,10 @@ jobs:
         with:
           python-version: "3.10"
           
-      - name: 开始
+      - name: 开始刷步数
         env:
-            CONFIG: ${{ secrets.CONFIG }}
-            AES_KEY: ${{ secrets.AES_KEY }}
+          CONFIG: ${{ secrets.CONFIG }}
+          AES_KEY: ${{ secrets.AES_KEY }}
         run: |
           pip3 install -r requirements.txt
           python3 main.py
