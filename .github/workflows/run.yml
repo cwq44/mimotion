@@ -13,9 +13,9 @@ jobs:
         with:
           token: ${{ secrets.PAT }}
 
-      - name: 随机延迟 0~25 分钟
+      - name: 随机延迟 0~30 分钟
         run: |
-          D=$((RANDOM % 1500))
+          D=$((RANDOM % 1800))
           echo "⏰ 随机延迟 ${D} 秒（$((D/60)) 分钟）后开始刷步数..."
           sleep "$D"
           echo "✅ 延迟结束，开始执行！"
